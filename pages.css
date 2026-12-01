@@ -1,0 +1,153 @@
+/* ===== كل دنديط — تصميم الصفحات الداخلية الجديد (v2.5) =====
+   يُحمَّل فقط من about.html و guide.html و download.html،
+   وكل القواعد مسبوقة بـ body.page حتى لا تؤثر على الصفحة الرئيسية. */
+:root{
+  --sky:#1E9BE0;
+  --blue:#2196F3;
+  --blue-deep:#0B5E8F;
+  --primary:#1287CC;
+  --mint:#3ED6A5;
+  --pale-1:#E8F7FE;
+  --pale-2:#DFF3FB;
+  --glass:rgba(255,255,255,.72);
+  --glass-border:rgba(255,255,255,.85);
+  --blue-shadow:0 12px 32px rgba(30,155,224,.16);
+  --blue-shadow-soft:0 6px 20px rgba(30,155,224,.12);
+}
+body.page{
+  background:linear-gradient(180deg,var(--pale-1) 0%,var(--pale-2) 100%);
+  background-attachment:fixed;
+}
+body.page a{color:var(--primary)}
+
+/* ===== الترويسة الزجاجية ===== */
+body.page .site-header{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.8);
+  box-shadow:0 4px 20px rgba(30,155,224,.10);
+}
+body.page .brand img{
+  background:#fff;border:2px solid #fff;border-radius:16px;
+  box-shadow:0 6px 18px rgba(30,155,224,.20);
+}
+body.page .brand .brand-name{color:var(--blue-deep)}
+body.page .brand .brand-tag{color:#5B84A0}
+body.page .main-nav a:hover{background:rgba(33,150,243,.12)}
+body.page .main-nav a.active{
+  background:linear-gradient(135deg,var(--sky),var(--blue));
+  color:#fff;box-shadow:0 6px 16px rgba(33,150,243,.35);
+}
+
+/* ===== أزرار ===== */
+body.page .btn{border-radius:999px}
+body.page .btn-blue{
+  background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;
+  box-shadow:0 10px 24px rgba(33,150,243,.40);
+}
+body.page .btn-blue:hover{background:linear-gradient(135deg,var(--blue),var(--primary))}
+/* زر التحميل الأساسي (APK) — الأبرز في صفحة التحميل */
+body.page .btn-orange{
+  background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;
+  box-shadow:0 12px 26px rgba(33,150,243,.45);
+}
+body.page .btn-orange:hover{background:linear-gradient(135deg,var(--blue),var(--primary))}
+/* الزر الثانوي — أبيض زجاجي بحدود زرقاء */
+body.page .btn-green{
+  background:rgba(255,255,255,.85);color:var(--blue-deep);
+  border-color:rgba(33,150,243,.45);
+  box-shadow:0 8px 20px rgba(30,155,224,.18);
+}
+body.page .btn-green:hover{background:#fff}
+
+/* ===== شريط عنوان الصفحة — موجات متدفقة ===== */
+body.page .page-hero{
+  background:linear-gradient(150deg,var(--sky) 0%,var(--blue) 45%,var(--mint) 115%);
+  border-radius:0;padding:56px 0 150px;position:relative;overflow:hidden;
+}
+body.page .page-hero::before{
+  content:"";position:absolute;top:-140px;inset-inline-start:-100px;width:420px;height:420px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);
+  pointer-events:none;
+}
+body.page .page-hero .container{position:relative;z-index:3}
+body.page .page-hero h1{color:#fff;text-shadow:0 2px 14px rgba(11,94,143,.35)}
+body.page .page-hero p{color:#EDF9FF}
+body.page .page-hero .wave{
+  position:absolute;left:0;right:0;bottom:-1px;width:100%;display:block;pointer-events:none;
+}
+body.page .page-hero .wave-back{height:130px;z-index:1;opacity:.55}
+body.page .page-hero .wave-front{height:92px;z-index:2}
+
+/* ===== الأقسام والبطاقات الزجاجية ===== */
+body.page .section-title{color:var(--blue-deep)}
+body.page .section-sub{color:#52748E}
+body.page .card{
+  background:var(--glass);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);
+  border-radius:24px;box-shadow:var(--blue-shadow-soft);
+}
+body.page .card:hover{box-shadow:var(--blue-shadow)}
+body.page .card .icon{
+  background:linear-gradient(135deg,rgba(33,150,243,.16),rgba(62,214,165,.22));
+  border-radius:20px;
+}
+body.page .card h3{color:var(--blue-deep)}
+body.page .card p{color:#52748E}
+
+/* ===== من نحن ===== */
+body.page .quote{
+  background:linear-gradient(150deg,var(--sky) 0%,var(--blue) 45%,var(--mint) 115%);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:24px;box-shadow:var(--blue-shadow);
+  text-shadow:0 2px 12px rgba(11,94,143,.30);
+}
+body.page .prose p{color:#3D5A6E}
+body.page .prose h2{color:var(--blue-deep)}
+
+/* ===== خطوات الشرح والأسئلة ===== */
+body.page .step,body.page .faq{
+  background:var(--glass);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);
+  border-radius:24px;box-shadow:var(--blue-shadow-soft);
+}
+body.page .step .step-num{
+  background:linear-gradient(135deg,var(--sky),var(--mint));color:#fff;
+  box-shadow:0 8px 18px rgba(30,155,224,.35);
+}
+body.page .step h3,body.page .faq h3{color:var(--blue-deep)}
+body.page .step p,body.page .step li,body.page .faq p{color:#52748E}
+body.page .note{
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(30,155,224,.35);border-radius:18px;
+  color:#33566E;box-shadow:var(--blue-shadow-soft);
+}
+
+/* ===== التحميل والروابط ===== */
+body.page .link-list a{
+  background:var(--glass);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);border-radius:20px;
+  box-shadow:var(--blue-shadow-soft);color:var(--blue-deep);
+}
+body.page .link-list a:hover{border-color:rgba(33,150,243,.55);box-shadow:var(--blue-shadow)}
+body.page .link-list .arr{color:var(--primary)}
+
+/* ===== التذييل ===== */
+body.page .site-footer{
+  background:linear-gradient(160deg,var(--blue-deep) 0%,var(--primary) 70%,#1FA08C 130%);
+  color:#DFF3FB;
+}
+body.page .site-footer a{color:#AEE6FF}
+body.page .footer-brand img{background:#fff}
+body.page .footer-bottom{color:#9CC8DE;border-top-color:rgba(255,255,255,.18)}
+
+@media (max-width:640px){
+  body.page .page-hero{padding-bottom:120px}
+  body.page .page-hero .wave-back{height:96px}
+  body.page .page-hero .wave-front{height:68px}
+}
